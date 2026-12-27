@@ -1,13 +1,13 @@
-# 🏥 Health Clinic Appointment Management System (HCAMS)
+#  Health Clinic Appointment Management System (HCAMS)
 
-## 📋 Project Overview
+##  Project Overview
 
 The **Health Clinic Appointment Management System (HCAMS)** is a full-stack web application . This system supports both administrative and patient-facing functionality to improve the efficiency and usability of clinical appointment scheduling.
 
 HCAMS is tailored to the requirements of the fictional **City Health Clinic**, aiming to solve real-world problems such as appointment clashes, inefficient record keeping, and lack of centralized digital systems.
 
 
-## 🎯 Key Objectives
+##  Key Objectives
 
 - Enable patients to book, reschedule, or cancel appointments via a user-friendly interface.
 - Provide clinic staff with a robust admin dashboard.
@@ -15,7 +15,7 @@ HCAMS is tailored to the requirements of the fictional **City Health Clinic**, a
 
 ---
 
-## ⚙️ Technology Stack
+##  Technology Stack
 
 | Layer        | Technology            |
 |--------------|------------------------|
@@ -28,7 +28,7 @@ HCAMS is tailored to the requirements of the fictional **City Health Clinic**, a
 
 ---
 
-## 🧠 System Architecture
+##  System Architecture
 
 The system follows a **modular MVC architecture**:
 
@@ -38,7 +38,7 @@ The system follows a **modular MVC architecture**:
 
 ---
 
-## 🧩 Features
+##  Features
 
 ### Patients
 - Create, read, update, delete (CRUD) patient records
