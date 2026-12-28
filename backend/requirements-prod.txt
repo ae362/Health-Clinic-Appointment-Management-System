@@ -1,0 +1,11 @@
+# Production backend requirements for HCAMS (excludes unused ML packages)
+Django>=5.1,<5.2
+djangorestframework>=3.15
+djangorestframework_simplejwt>=5.3
+django-cors-headers>=4.4
+pymongo[srv]>=4.8
+dnspython>=2.6
+bcrypt>=4.2
+PyJWT>=2.9
+python-dotenv>=1.0
+gunicorn>=22.0
