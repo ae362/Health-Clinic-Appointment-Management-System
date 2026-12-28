@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """
 Comprehensive Database Population Script for Medical Appointment System
@@ -633,7 +634,7 @@ def create_edge_cases(db, doctors, patient_users):
 
 def main():
     parser = argparse.ArgumentParser(description='Populate MongoDB with test data for Medical Appointment System')
-    parser.add_argument('--uri', default='mongodb+srv://elayoub407:MVmL7Axgvj4Ia4MR@hcams.8au6zot.mongodb.net/', help='MongoDB connection URI')
+    parser.add_argument('--uri', default=os.environ.get('MONGODB_URI', ''), help='MongoDB connection URI')
     parser.add_argument('--db', default='hcams', help='Database name')
     parser.add_argument('--count', type=int, default=20, help='Number of users of each type to create')
     parser.add_argument('--appointments', type=int, default=50, help='Number of appointments to create')

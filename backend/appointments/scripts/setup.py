@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # MongoDB connection settings
-MONGO_URI = os.getenv("MONGODB_URI", "mongodb+srv://elayoub407:MVmL7Axgvj4Ia4MR@hcams.8au6zot.mongodb.net/")
+MONGO_URI = os.getenv("MONGODB_URI", os.environ.get('MONGODB_URI', ''))
 DATABASE_NAME = os.getenv("MONGODB_NAME", "test")
 
 print(f"Connecting to MongoDB at {MONGO_URI}")

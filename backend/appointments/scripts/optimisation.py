@@ -9,7 +9,7 @@ import json
 # MongoDB connection setup
 def get_mongodb_client():
     """Get MongoDB client with proper connection settings"""
-    mongodb_uri = os.environ.get('MONGODB_URI', 'mongodb+srv://elayoub407:MVmL7Axgvj4Ia4MR@hcams.8au6zot.mongodb.net/')
+    mongodb_uri = os.environ.get('MONGODB_URI', os.environ.get('MONGODB_URI', ''))
 
     if not mongodb_uri:
         print("MongoDB URI not configured")

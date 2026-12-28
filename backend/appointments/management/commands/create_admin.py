@@ -20,7 +20,7 @@ class Command(BaseCommand):
         # ============================================================
         # MODIFY THESE MONGODB CONNECTION DETAILS
         # ============================================================
-        MONGODB_URI = "mongodb+srv://elayoub407:MVmL7Axgvj4Ia4MR@hcams.8au6zot.mongodb.net/"  # Change this to your MongoDB URI
+        MONGODB_URI = os.environ.get('MONGODB_URI', '')  # Change this to your MongoDB URI
         DB_NAME = "hcams"  # Change this to your database name
         # ============================================================
         

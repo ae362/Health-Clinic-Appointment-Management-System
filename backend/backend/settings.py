@@ -23,12 +23,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-q#jzop4q+7vjtu756+im07!v3-k*1)se&$2b+o)hlty1nkjir^'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-only-insecure-key-replace-in-production')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('true', '1', 'yes')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,.onrender.com,.hf.space').split(',') if h.strip()
+]
 
 AUTH_USER_MODEL = 'appointments.User'
 # Application definition
@@ -83,18 +84,19 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 ROOT_URLCONF = 'backend.urls'
-JWT_SECRET_KEY = 'django-insecure-5c7d8f3e1a6b9c2d5e8f7a4b1c3d6e9f2a5b8c1d4e7f3a6b9c2d5e8'
+JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY', SECRET_KEY)
 # CORS settings
-CORS_ALLOW_ALL_ORIGINS = True  # For development only, restrict in production
+_frontend_origins = [
+    o.strip() for o in os.environ.get('CORS_ALLOWED_ORIGINS', 'http://localhost:3000,https://hcams.elghayati.workers.dev').split(',') if o.strip()
+]
+CORS_ALLOW_ALL_ORIGINS = os.environ.get('CORS_ALLOW_ALL_ORIGINS', 'False').lower() in ('true', '1', 'yes')
 CORS_ALLOW_CREDENTIALS = True
 
 # Or specify allowed origins:
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-]
+CORS_ALLOWED_ORIGINS = _frontend_origins
 
 # CSRF settings
-CSRF_TRUSTED_ORIGINS = ['http://localhost:3000']
+CSRF_TRUSTED_ORIGINS = _frontend_origins
 CSRF_COOKIE_SAMESITE = 'Lax'  # Use 'None' if your frontend and backend are on different domains
 CSRF_COOKIE_SECURE = False  # Set to True in production with HTTPS
 CSRF_COOKIE_HTTPONLY = False  # Must be False to allow JavaScript to read the cookie
@@ -141,14 +143,14 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'backend.wsgi.application'
 
-DEFAULT_FROM_EMAIL = 'elayoub407@gmail.com'  
-EMAIL_BACKEND = 'sendgrid_backend.SendgridBackend'
-SENDGRID_SANDBOX_MODE_IN_DEBUG = False
-SENDGRID_API_KEY = 'SG.' # paste the key after the dot
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'noreply@example.com')
+EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'sendgrid_backend.SendgridBackend')
+SENDGRID_SANDBOX_MODE_IN_DEBUG = os.environ.get('SENDGRID_SANDBOX_MODE', 'True').lower() in ('true', '1', 'yes')
+SENDGRID_API_KEY = os.environ.get('SENDGRID_API_KEY', '')
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
-MONGODB_URI = 'mongodb+srv://elayoub407:MVmL7Axgvj4Ia4MR@hcams.8au6zot.mongodb.net/'
-MONGODB_NAME = 'Hcams'
+MONGODB_URI = os.environ.get('MONGODB_URI', 'mongodb://localhost:27017/')
+MONGODB_NAME = os.environ.get('MONGODB_NAME', 'Hcams')
 
 DATABASES = {
     'default': {

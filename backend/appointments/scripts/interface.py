@@ -1,3 +1,4 @@
+import os
 import pymongo
 import uuid
 import bcrypt
@@ -6,7 +7,7 @@ import getpass
 import re
 
 # MongoDB connection details
-MONGO_URI = "mongodb+srv://elayoub407:MVmL7Axgvj4Ia4MR@hcams.8au6zot.mongodb.net/"
+MONGO_URI = os.environ.get('MONGODB_URI', '')
 DB_NAME = "test"
 
 def validate_email(email):

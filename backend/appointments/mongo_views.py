@@ -3851,13 +3851,12 @@ def appointment_count(request):
             return JsonResponse({"error": "No authorization header provided"}, status=401)
         
         try:
-            # MongoDB connection details
-        
-            MONGODB_URI = "mongodb+srv://elayoub407:MVmL7Axgvj4Ia4MR@hcams.8au6zot.mongodb.net/"
-            MONGODB_NAME = "Hcams"  # Using the database name provided
-            
+            # MongoDB connection details from settings/environment
+            MONGODB_URI = getattr(settings, "MONGODB_URI", os.environ.get("MONGODB_URI", "mongodb://localhost:27017/"))
+            MONGODB_NAME = getattr(settings, "MONGODB_NAME", os.environ.get("MONGODB_NAME", "Hcams"))
+
             # Connect to MongoDB
-            logger.info(f"Connecting to MongoDB: {MONGODB_URI}")
+            logger.info("Connecting to configured MongoDB database")
             client = MongoClient(MONGODB_URI)
             db = client[MONGODB_NAME]
             

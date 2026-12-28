@@ -1,10 +1,11 @@
 from pymongo import MongoClient, ASCENDING, DESCENDING
 from datetime import datetime
+import os
 import uuid
 
-# MongoDB setup
-MONGO_URI = "mongodb+srv://elayoub407:MVmL7Axgvj4Ia4MR@hcams.8au6zot.mongodb.net/"
-DATABASE_NAME = "Hcams"
+# MongoDB setup (configured via MONGODB_URI environment variable)
+MONGO_URI = os.environ.get("MONGODB_URI", "mongodb://localhost:27017/")
+DATABASE_NAME = os.environ.get("MONGODB_NAME", "Hcams")
 
 client = MongoClient(MONGO_URI)
 db = client[DATABASE_NAME]

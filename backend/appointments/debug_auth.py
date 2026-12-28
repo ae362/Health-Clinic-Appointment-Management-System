@@ -10,7 +10,7 @@ def get_mongodb_client():
     Get MongoDB client
     """
     # Get MongoDB URI from environment
-    mongodb_uri = os.environ.get('MONGODB_URI', 'mongodb+srv://elayoub407:MVmL7Axgvj4Ia4MR@hcams.8au6zot.mongodb.net/')
+    mongodb_uri = os.environ.get('MONGODB_URI', '')
     
     if not mongodb_uri:
         print("MongoDB URI not configured. Please set MONGODB_URI environment variable.")
