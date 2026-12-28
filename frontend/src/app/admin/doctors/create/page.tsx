@@ -162,7 +162,7 @@ export default function CreateDoctorPage() {
       }
 
       // Get API base URL from environment variable or use default
-      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"
 
       // Prepare the doctor data
       const doctorData = {
